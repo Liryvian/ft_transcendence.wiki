@@ -14,5 +14,5 @@
 * [[Paginate a table]]
 * [[Roles]]
 
-## Usefull commands
-* [[Docker, Postgres]]
+## Usefull information
+* [[CLI Cheatsheet]]
