@@ -2,7 +2,6 @@
 * [[Team afspraken]]
 
 ## Project
-
 * [[Installation]]
 * [[Modules and controllers]]
 * [[Integration with the database with TypeORM]]
@@ -14,3 +13,6 @@
 * [[Create, update and delete users]]
 * [[Paginate a table]]
 * [[Roles]]
+
+## Usefull commands
+* [[Docker, Postgres]]
