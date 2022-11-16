@@ -3,6 +3,9 @@
 ### Execute bash in interactive mode in specified container
 `docker exec -it <container_ID/name> /bin/bash`
 
+### Leave bash in container
+`\q`
+
 ### Remove older version of image 
 `docker-compose up --remove-orphans`
 
@@ -14,6 +17,15 @@
 
 ###  Build up to five images at the same time
 `docker-compose build --parallel`
+
+###  Check if container is running
+`docker exec -it <container-ID> /bin/bash`
+
+###  Check which containers are running
+`docker ps`
+
+###  Exit docker
+`exit`
 
 
 ## POSTGRES:
