@@ -51,4 +51,19 @@
     // Check if a database is running
     pg_ctl status
 
+## GIT
+
+**Create new repository on the command line**
+
+    git init
+    git branch -M main
+    git remote add origin git@github.com:Liryvian/ft_transcendence.git
+    git push -u origin main
+
+**or push an existing repository from the command line**
+
+    git remote add origin git@github.com:Liryvian/ft_transcendence.git
+    git branch -M main
+    git push -u origin main
+
 
