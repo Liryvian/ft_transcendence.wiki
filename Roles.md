@@ -112,5 +112,21 @@ role.service.ts
 
 <img width="903" alt="Schermafbeelding 2022-11-15 om 10 47 44" src="https://user-images.githubusercontent.com/74706108/201887122-dcd24d23-1c4c-4894-85f2-8ff2cb095131.png">
 
+## Permissions
+We create a new module for permissions to our program (delete the spec files) :<br>
+`nest g module permission` <br>
+`nest g controller permission` <br>
+`nest g service permission`
+
+Create a file **permission.entity.ts** to add a table to the database
+
+
+
+
+
+
+
+
+
 ## Make many to one relation with users
 One user has one role | one role has many users
