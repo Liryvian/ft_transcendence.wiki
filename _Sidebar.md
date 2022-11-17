@@ -5,6 +5,7 @@
 * [[Installation]]
 * [[Modules and controllers]]
 * [[Integration with the database with TypeORM]]
+  * [[NestJS Config module to use .env file]]
 * [[Adding and query a database table]]
 * [[Register users with hashed password]]
 * [[Validations]]
