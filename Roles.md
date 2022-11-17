@@ -120,9 +120,72 @@ We create a new module for permissions to our program (delete the spec files) :<
 
 Create a file **permission.entity.ts** to add a table to the database
 
+    import {Column, Entity, PrimaryGeneratedColumn} from "typeorm";
 
+    @Entity('permissions')
+    export class Permission {
+        @PrimaryGeneratedColumn()
+        id: number;
 
+        @Column()
+        name: string;
+    }
 
+Add the following code to permission.module.ts
+
+    import { Module } from '@nestjs/common';
+    import { PermissionService } from './permission.service';
+    import { PermissionController } from './permission.controller';
+    import {TypeOrmModule} from "@nestjs/typeorm";
+    import {Permission} from "./permission.entity";
+
+    @Module({
+      imports: [
+        TypeOrmModule.forFeature([Permission]),
+      ],
+      providers: [PermissionService],
+      controllers: [PermissionController]
+    })
+    export class PermissionModule {}
+
+Now you can fill the table 'Permissions' in the database by just filling them in (it's a fixed table) Don't forget to submit with the arrow up button, otherwise your input is gone:
+
+<img width="582" alt="Screen Shot 2022-11-17 at 11 51 24 AM" src="https://user-images.githubusercontent.com/74706108/202427343-5c07b017-04ef-40a3-8bda-5e7d233aeee0.png">
+
+We add the following code to the file **permission.service.ts**
+
+    import { Injectable } from '@nestjs/common';
+    import {InjectRepository} from "@nestjs/typeorm";
+    import {Permission} from "./permission.entity";
+    import {Repository} from "typeorm";
+
+    @Injectable()
+    export class PermissionService {
+        constructor(
+            @InjectRepository(Permission) private readonly permissionRepository: Repository<Permission>
+        ) {
+        }
+    
+        async all(): Promise<Permission[]> {
+            return this.permissionRepository.find();
+        }
+    }
+
+And we just add a @Get controller in the file **permission.controller.ts**
+
+    import { Controller, Get } from '@nestjs/common';
+    import {PermissionService} from "./permission.service";
+
+    @Controller('permissions')
+    export class PermissionController {
+        constructor(private permissionService: PermissionService) {
+        }
+    
+        @Get()
+        async all() {
+            return this.permissionService.all();
+        }
+    }
 
 
 
@@ -130,3 +193,4 @@ Create a file **permission.entity.ts** to add a table to the database
 
 ## Make many to one relation with users
 One user has one role | one role has many users
+
