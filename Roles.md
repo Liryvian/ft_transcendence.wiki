@@ -187,10 +187,52 @@ And we just add a @Get controller in the file **permission.controller.ts**
         }
     }
 
+## Make many to many relation with role
+Connect permission to role with a many to many relationship
 
+In the role.entity.ts we create a new table after name: string with the following code:
 
+    @ManyToMany(() => Permission, {cascade:true})
+    @JoinTable({
+        name: 'role_permissions',
+        joinColumn: {name: 'role_id', referencedColumnName: 'id'},
+        inverseJoinColumn: {name: 'permission_id', referencedColumnName: 'id'}
+    })
+    permissions: Permission[];
 
+In the **role.controller.ts** we add the permissions to the @Post:
 
-## Make many to one relation with users
-One user has one role | one role has many users
+    @Post()
+    async create(
+        @Body('name') name: string,
+        @Body('permissions') ids: number[]
+    ) {
+        /*
+            [1, 2]
+            [{id: 1}, {id: 2}]
+         */
+        return this.roleService.create({
+            name,
+            permissions: ids.map(id => ({id}))
+        });
+    }
+
+and to the @Put
+
+    @Put(':id')
+    async update (
+        @Param('id') id: number,
+        @Body('name') name: string,
+        @Body('permissions') ids: number[]
+    ) {
+        await this.roleService.update(id, {
+            name,
+            permissions: ids.map(id => ({id}))
+        });
+        return this.roleService.findOneBy({id});
+    }
+
+<img width="1067" alt="Screen Shot 2022-11-17 at 1 14 44 PM" src="https://user-images.githubusercontent.com/74706108/202443678-66201f73-2b47-44f1-8cad-3f9b5574d680.png">
+
+We haven't added the permissions to the Get request yet. 
 
