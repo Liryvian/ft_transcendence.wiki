@@ -38,7 +38,7 @@ In the **Dockerfile** you write:
 
 In the **docker-compose.yml** file you write:
 
-    version: '4.13.1'
+    version: '3.9'
     services:
       backend:
         build: .
