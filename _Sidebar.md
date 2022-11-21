@@ -1,7 +1,7 @@
 ## Team
 * [[Team afspraken]]
 
-## Project
+## Tutorial
 * [[Installation]]
 * [[Modules and controllers]]
 * [[Integration with the database with TypeORM]]
