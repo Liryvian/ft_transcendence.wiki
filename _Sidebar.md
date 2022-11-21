@@ -18,3 +18,4 @@
 
 ## Usefull information
 * [[CLI Cheatsheet]]
+* [[Asynchronous actions (async await)]]
