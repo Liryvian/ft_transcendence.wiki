@@ -112,6 +112,73 @@ role.service.ts
 
 <img width="903" alt="Schermafbeelding 2022-11-15 om 10 47 44" src="https://user-images.githubusercontent.com/74706108/201887122-dcd24d23-1c4c-4894-85f2-8ff2cb095131.png">
 
+## Foreign Keys and ManyToOneRelation
+One user has one role and one role has many users. In order to make this work we change the file **user.entity.ts** and add the following code:
+
+    @ManyToOne(() => Role)
+    @JoinColumn({name: 'role_id'})
+    role: Role
+
+Now we need to create the user with the role. In the **user-create.dto.ts** we add the following:
+
+    @IsNotEmpty()
+    role_id: number;
+
+And in the **user-update.dto.ts**:
+
+    role_id?: number;
+
+In the file **user.controller.ts** we change the @post and the @Put:
+
+    @Post()
+    async create(@Body() body: UserCreateDto): Promise<User> {
+        const password = await bcrypt.hash('1234', 12)
+
+        const {role_id, ...data} = body;
+        return this.userService.create({
+            ...data,
+            password,
+            role: {id: role_id}
+        });
+    }
+
+    @Put(':id')
+    async update (
+        @Param('id') id: number,
+        @Body() body: UserUpdateDto
+    ) {
+        const {role_id, ...data} = body;
+        await this.userService.update(id, {
+            ...data,
+            role: {id: role_id}
+        });
+        return this.userService.findOne({id});
+    }
+
+And in the **auth.controller.ts** we add the role as well:
+
+    @Post('register')
+    async register(@Body() body: RegisterDto) {
+        if (body.password !== body.password_confirm) {
+            throw new BadRequestException('Passwords do not match!');
+        }
+        const hashed = await bcrypt.hash(body.password, 12);
+
+        return this.userService.create({
+            first_name: body.first_name,
+            last_name: body.last_name,
+            email: body.email,
+            password: hashed,
+            role: {id: 1}
+        });
+    }
+
+When a user registers he automatically has the role admin now.
+We fill the database with roles by hand like this:
+
+<img width="251" alt="Screen Shot 2022-11-21 at 1 11 52 PM" src="https://user-images.githubusercontent.com/74706108/203051010-60d8ab1d-b82c-45a0-87df-0e8bb4d85025.png">
+
+
 ## Permissions
 We create a new module for permissions to our program (delete the spec files) :<br>
 `nest g module permission` <br>
