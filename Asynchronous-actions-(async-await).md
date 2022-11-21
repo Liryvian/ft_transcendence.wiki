@@ -76,7 +76,7 @@ Why go through all this and eventually use something else? Because I think this 
 
 With async/await, some of the promise stuff is "hidden". 
 It mostly works inside of functions. You can put the "await" keyword before a function call (while assigning the result of that function to a variable, and when the function returns a promise-like object). 
-This will basically do an `promise.then(result => var = value);` kind of thing.
+This will basically do an `promise.then(result => var = value);` kind of thing. The "big" problem async/await solves is [promise chaining](https://javascript.info/promise-chaining)
 We can now almost fully go back to the very first javascript example, just adding 1 "await".
 ```js
 async getNumLinesInFile(filename) {
@@ -114,3 +114,11 @@ _(put in one function for now because my brain can't figure out how to split it 
 Definitely use it any time you fetch a resource. Any http call should be a promise. That also means any database connection query things (or anything that goes through a Service!)
 
 If we would have to calculate something very difficult it could also be in a promise. But I don't really know if this will happen in this project. But if we would have 1 million users on our platform, and we would have to calculate who has the widest spread in connections, that could also be a promise (i think that would be some kind of NP problem, so would take a long time)
+
+
+---
+
+resources:
+- [javascript.info about async/await](https://javascript.info/async-await)
+- [MDN page about async](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)
+- [MDN page about await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await)
