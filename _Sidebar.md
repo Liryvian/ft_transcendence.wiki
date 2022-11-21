@@ -13,7 +13,7 @@
 * [[Security, cookies and authorization]]
 * [[Create, update and delete users]]
 * [[Paginate a table]]
-* [[Roles]]
+* [[Roles and Permissions]]
 * [[Abstract Service]]
 
 ## Usefull information
