@@ -14,6 +14,7 @@
 * [[Create, update and delete users]]
 * [[Paginate a table]]
 * [[Roles]]
+* [[Abstract Service]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
