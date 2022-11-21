@@ -217,7 +217,7 @@ In the **role.controller.ts** we add the permissions to the @Post:
         });
     }
 
-and to the @Put
+and @Put
 
     @Put(':id')
     async update (
@@ -225,14 +225,32 @@ and to the @Put
         @Body('name') name: string,
         @Body('permissions') ids: number[]
     ) {
-        await this.roleService.update(id, {
-            name,
+        await this.roleService.update(id, {name});
+        const role = this.roleService.findOne({id});
+        return this.roleService.create({
+            ...role,
             permissions: ids.map(id => ({id}))
-        });
-        return this.roleService.findOneBy({id});
+        })
     }
 
 <img width="1067" alt="Screen Shot 2022-11-17 at 1 14 44 PM" src="https://user-images.githubusercontent.com/74706108/202443678-66201f73-2b47-44f1-8cad-3f9b5574d680.png">
 
-We haven't added the permissions to the Get request yet. 
+We haven't added the permissions to the Get request yet. In order to do so we have to change and add the following code to the file **role.service.ts**
+
+    async findOne(condition): Promise<Role> {
+        return this.roleRepository.findOne({
+            where: condition,
+            relations: ['permissions'],
+        });
+    }
+
+Note: The function findOneBy is changed to FindOne in order to make this work. This has to be changed in the file **role.controller.ts** as well in the @Get and the @Put
+
+If we look in Postman we see this result:
+
+<img width="1063" alt="Screen Shot 2022-11-21 at 8 09 33 AM" src="https://user-images.githubusercontent.com/74706108/202986965-10e99520-b40c-420f-a69f-71fd94baf3ac.png">
+
+<img width="1066" alt="Screen Shot 2022-11-21 at 9 10 09 AM" src="https://user-images.githubusercontent.com/74706108/202997654-3efa903f-029f-4582-b003-33750bd158d6.png">
+
+
 
