@@ -15,6 +15,7 @@
 * [[Paginate a table]]
 * [[Roles and Permissions]]
 * [[Abstract Service]]
+* [[Circular dependencies]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
