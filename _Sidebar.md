@@ -17,6 +17,7 @@
 * [[Abstract Service]]
 * [[Circular dependencies]]
 * [[Products module]]
+* [[Uploading image]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
