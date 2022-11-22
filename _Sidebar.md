@@ -16,6 +16,7 @@
 * [[Roles and Permissions]]
 * [[Abstract Service]]
 * [[Circular dependencies]]
+* [[Products module]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
