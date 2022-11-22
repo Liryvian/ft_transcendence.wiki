@@ -133,3 +133,8 @@ Add the following files to the folder models:
         image?: string;
         price?: number;
     }
+
+<img width="1053" alt="Screen Shot 2022-11-22 at 11 09 16 AM" src="https://user-images.githubusercontent.com/74706108/203286813-68394742-6ebd-43f5-9005-a714a2630880.png">
+
+<img width="1050" alt="Screen Shot 2022-11-22 at 11 10 13 AM" src="https://user-images.githubusercontent.com/74706108/203286976-2a810635-a083-491d-8309-1f65522250d2.png">
+
