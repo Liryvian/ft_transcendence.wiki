@@ -62,3 +62,74 @@ Add the following code to the file **product.service.ts**:
             super(productRepository);
         }
     }
+
+Add the following code to the file **product.controller.ts**:
+
+    import {ProductCreateDto} from "./models/product-create.dto";
+    import {ProductUpdateDto} from "./models/product-update.dto";
+   
+    @UseGuards(AuthGuard)
+    @Controller('products')
+    export class ProductController {
+        constructor(private productService: ProductService) {
+         }
+
+        @Get()
+         async all(@Query('page') page = 1) {
+            return this.productService.paginate(page);
+        }
+
+        @Post()
+        async create(@Body() body: ProductCreateDto) {
+            return this.productService.create(body);
+        }
+
+        @Get(':id')
+        async get(@Param(':id') id: number) {
+            return this.productService.findOne({id});
+        }
+
+        @Put(':id')
+        async update(
+             @Param( 'id') id: number,
+            @Body() body: ProductUpdateDto
+        ) {
+            await this.productService.update(id, body);
+
+            return this.productService.findOne({id});
+        }
+
+        @Delete(':id')
+        async delete(@Param('id') id: number) {
+            return this.productService.delete(id);
+        }
+    }
+
+Add the following files to the folder models:
+
+**product-create.dto.ts**
+
+    import {IsNotEmpty} from "class-validator";
+
+    export class ProductCreateDto {
+        @IsNotEmpty()
+        title: string;
+
+        @IsNotEmpty()
+        description: string;
+
+        @IsNotEmpty()
+        image: string;
+
+        @IsNotEmpty()
+        price: number;
+    }
+
+**product-update.dto.ts**
+
+    export class ProductUpdateDto {
+        title?: string;
+        description?: string;
+        image?: string;
+        price?: number;
+    }
