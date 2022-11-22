@@ -41,15 +41,9 @@ Add the following code to the file **upload.controller.ts**:
         }
     }
 
-When we add a file in Postman we see this back in the console log:
-
-<img width="1056" alt="Screen Shot 2022-11-22 at 12 02 54 PM" src="https://user-images.githubusercontent.com/74706108/203298507-86247d7a-f0c3-462a-a782-aee9c6e6498f.png">
-
-<img width="777" alt="Screen Shot 2022-11-22 at 12 04 47 PM" src="https://user-images.githubusercontent.com/74706108/203298570-9dcab3d5-e122-48bc-8ec3-6334cba88a00.png">
-
 Now we create a folder **uploads** (on root level) to actually store the uploaded files.
 Install multer:
 
 `npm i multer @types/multer`
 
-
+When we add a file in Postman we see the link in the result. When we click it and send it as a get request. We see the image.
