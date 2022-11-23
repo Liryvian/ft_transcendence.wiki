@@ -19,6 +19,7 @@
 * [[Products module]]
 * [[Uploading image]]
 * [[Orders module]]
+* [[Expose fields]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
