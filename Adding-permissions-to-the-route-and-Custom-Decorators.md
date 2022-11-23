@@ -56,4 +56,16 @@ Add the decorator @UseGuards(AuthGuard) to permission.controller.ts
 
 Now in all the controllers add the @HasPermission('<permission>') decorator.
 
+<img width="1111" alt="Schermafbeelding 2022-11-23 om 10 10 10" src="https://user-images.githubusercontent.com/74706108/203560338-6d049b6b-4509-4722-b086-5239f8a82eb6.png">
+
+Add a section providers to the app.module.ts:
+
+    providers: [
+        {
+          provide: APP_GUARD,
+          useClass: PermissionGuard
+        }
+      ]
+
+
 
