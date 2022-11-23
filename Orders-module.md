@@ -103,6 +103,7 @@ In the folder order create the following two entity files: **order.entity.ts** a
     }
 
 **order.service.ts**
+In the order service we overwrite the general paginate function (just like in the user service) in order to show to total amount and the order items.
 
     import {Injectable} from '@nestjs/common';
     import {AbstractService} from "../common/abstract.service";
