@@ -18,6 +18,7 @@
 * [[Circular dependencies]]
 * [[Products module]]
 * [[Uploading image]]
+* [[Orders module]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
