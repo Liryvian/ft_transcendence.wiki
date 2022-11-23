@@ -21,6 +21,7 @@
 * [[Orders module]]
 * [[Expose fields and export CSV]]
 * [[Raw SQL]]
+* [[Adding permissions to the route and Custom Decorators]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
