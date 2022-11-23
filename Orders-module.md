@@ -24,7 +24,6 @@ In the folder order create the following two entity files: **order.entity.ts** a
     import {Parser} from "json2csv";
     import {Order} from "./order.entity";
     import {OrderItem} from "./order-item.entity";
-    import {HasPermission} from "../permission/has-permission.decorator";
 
     @UseInterceptors(ClassSerializerInterceptor)
     @UseGuards(AuthGuard)
@@ -33,14 +32,12 @@ In the folder order create the following two entity files: **order.entity.ts** a
         constructor(private orderService: OrderService) {
         }
 
-        @Get('orders')
-        @HasPermission('orders')
+        @Get('orders'))
         async all(@Query('page') page = 1) {
             return this.orderService.paginate(page, ['order_items']);
         }
 
         @Post('export')
-        @HasPermission('orders')
         async export(@Res() res: Response) {
             const parser = new Parser({
                 fields: ['ID', 'Name', 'Email', 'Product Title', 'Price', 'Quantity']
@@ -79,7 +76,6 @@ In the folder order create the following two entity files: **order.entity.ts** a
         }
 
         @Get('chart')
-        @HasPermission('orders')
         async chart() {
             return this.orderService.chart();
         }
