@@ -20,6 +20,7 @@
 * [[Uploading image]]
 * [[Orders module]]
 * [[Expose fields and export CSV]]
+* [[Raw SQL]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
