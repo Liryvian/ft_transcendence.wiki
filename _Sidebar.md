@@ -1,7 +1,7 @@
 ## Team
 * [[Team afspraken]]
 
-## Tutorial
+## Tutorial NestJS
 * [[Installation]]
 * [[Modules and controllers]]
 * [[Integration with the database with TypeORM]]
@@ -19,7 +19,7 @@
 * [[Products module]]
 * [[Uploading image]]
 * [[Orders module]]
-* [[Expose fields]]
+* [[Expose fields and export CVS]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
