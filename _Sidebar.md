@@ -19,7 +19,7 @@
 * [[Products module]]
 * [[Uploading image]]
 * [[Orders module]]
-* [[Expose fields and export CVS]]
+* [[Expose fields and export CSV]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
