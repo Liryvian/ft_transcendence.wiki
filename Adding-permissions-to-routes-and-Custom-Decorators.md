@@ -54,7 +54,7 @@ In the file we add the following code:
 Add the CommonModule to the **permission.module.ts**
 Add the decorator @UseGuards(AuthGuard) to permission.controller.ts
 
-Now in all the controllers add the @HasPermission('<permission>') decorator.
+Now in all controllers of the users, roles, products and orders add the @HasPermission('<permission>') decorator.
 
 Add a section providers to the app.module.ts:
 
