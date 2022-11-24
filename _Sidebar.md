@@ -26,6 +26,7 @@
 ## Tutorial VueJS
 * [[Installation VueJs]]
 * [[Components]]
+* [[Router]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
