@@ -23,6 +23,9 @@
 * [[Raw SQL]]
 * [[Adding permissions to routes and Custom Decorators]]
 
+## Tutorial VueJS
+* [[Installation]]
+
 ## Usefull information
 * [[CLI Cheatsheet]]
 * [[Asynchronous actions (async await)]]
