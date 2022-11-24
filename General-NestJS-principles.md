@@ -169,4 +169,58 @@ Now that we have defined a provider (CatsService), and we have a consumer of tha
     export class AppModule {}
 
 **How the structure should look like**
+
 <img width="297" alt="Screen Shot 2022-11-24 at 9 03 28 AM" src="https://user-images.githubusercontent.com/74706108/203726652-dfa1d283-0919-4c36-849f-9c9453e09fdd.png">
+
+## Module
+A module is a class annotated with a @Module() decorator. The @Module() decorator provides metadata that Nest makes use of to organize the application structure.
+
+Each application has at least one module, a root module. The root module is the starting point Nest uses to build the application graph - the internal data structure Nest uses to resolve module and provider relationships and dependencies. While very small applications may theoretically have just the root module, this is not the typical case. We want to emphasize that modules are strongly recommended as an effective way to organize your components. Thus, for most applications, the resulting architecture will employ multiple modules, each encapsulating a closely related set of capabilities.
+
+The @Module() decorator takes a single object whose properties describe the module:
+
+**providers** | the providers that will be instantiated by the Nest injector and that may be shared at least across this module
+**controllers** | the set of controllers defined in this module which have to be instantiated
+**imports** | the list of imported modules that export the providers which are required in this module
+**exports** | the subset of providers that are provided by this module and should be available in other modules which import this module. You can use either the provider itself or just its token (provide value)
+
+The module encapsulates providers by default. This means that it's impossible to inject providers that are neither directly part of the current module nor exported from the imported modules. Thus, you may consider the exported providers from a module as the module's public interface, or API.
+
+**Feature modules**
+The CatsController and CatsService belong to the same application domain. As they are closely related, it makes sense to move them into a feature module. A feature module simply organizes code relevant for a specific feature, keeping code organized and establishing clear boundaries. This helps us manage complexity and develop with SOLID principles, especially as the size of the application and/or team grow.
+
+To demonstrate this, we'll create the CatsModule.
+
+    cats/cats.module.ts
+
+    import { Module } from '@nestjs/common';
+    import { CatsController } from './cats.controller';
+    import { CatsService } from './cats.service';
+
+    @Module({
+      controllers: [CatsController],
+      providers: [CatsService],
+    })
+    export class CatsModule {}
+
+To create a module using the CLI, simply execute the $ nest g module cats command.
+
+Above, we defined the CatsModule in the cats.module.ts file, and moved everything related to this module into the cats directory. The last thing we need to do is import this module into the root module (the AppModule, defined in the app.module.ts file).
+
+    app.module.ts
+
+    import { Module } from '@nestjs/common';
+    import { CatsModule } from './cats/cats.module';
+
+    @Module({
+      imports: [CatsModule],
+    })
+    export class AppModule {}
+
+**Global modules**
+If you have to import the same set of modules everywhere, it can get tedious. Unlike in Nest, Angular providers are registered in the global scope. Once defined, they're available everywhere. Nest, however, encapsulates providers inside the module scope. You aren't able to use a module's providers elsewhere without first importing the encapsulating module.
+
+When you want to provide a set of providers which should be available everywhere out-of-the-box (e.g., helpers, database connections, etc.), make the module global with the @Global() decorator. The @Global() decorator makes the module global-scoped. Global modules should be registered only once, generally by the root or core module.
+
+**Definition bootstrap**
+What is bootstrap in a computer? In computing, the term bootstrap means to boot or to load a program into a computer using a much smaller initial program to load in the desired program, which is usually an OS.
