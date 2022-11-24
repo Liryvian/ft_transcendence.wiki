@@ -2,7 +2,7 @@
 * [[Team afspraken]]
 
 ## Tutorial NestJS
-* [[Installation]]
+* [[Installation NestJs]]
 * [[Modules and controllers]]
 * [[Integration with the database with TypeORM]]
   * [[NestJS Config module to use .env file]]
@@ -24,7 +24,7 @@
 * [[Adding permissions to routes and Custom Decorators]]
 
 ## Tutorial VueJS
-* [[Installation]]
+* [[Installation VueJs]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
