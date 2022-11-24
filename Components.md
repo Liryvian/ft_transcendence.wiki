@@ -19,3 +19,17 @@ And a tag at the position in the HTML where we need it:
 
 In Vue 3 we don't have to wrap every component in a div (like in vue 2). It automatically does this.
 
+**Menu component**
+We do the same for the menu:
+
+    <script>
+    import Nav from "@/components/Nav";
+    import Menu from "@/components/Menu";
+
+    export default {
+      components: {
+        Nav,
+        Menu
+      },
+    }
+    </script>
