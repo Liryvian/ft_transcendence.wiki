@@ -162,3 +162,41 @@ In the setup of the export, instead of attaching each input value separate we ca
 
 And we change the v-model in the field: <input v-model="form.email" type="email" class="form-control" placeholder="name@example.com">
  
+## Login
+In order to login we need to post the data (email and password) to the api of the login on the backend.
+We change the code in Login.vue:
+
+    setup() {
+       const form = reactive({
+         email: '',
+         password: ''
+       });
+       const router = useRouter();
+
+       const submit = async () => {
+         await axios.post('login', {
+           email: form.email,
+           password: form.password
+         });
+
+         await router.push('/')
+       }
+
+       return {
+         form,
+         submit
+       }
+
+Don't forget to import axios and the router:<br />
+`import axios from "axios";`<br />
+`import {useRouter} from "vue-router";`
+
+To know if a user has access to most pages, after login a cookie is set and this is checked. Therefore in the main.ts the withCredentials is set to true (don't forget to import axios):
+
+axios.defaults.withCredentials = true;
+
+Also a baseURL is set to keep the redirection links short in all other files:
+
+axios.defaults.baseURL = 'http://localhost:8000/api';
+
+
