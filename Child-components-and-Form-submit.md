@@ -4,6 +4,9 @@ We remove the fixed menu from the App.vue file and replace it with the <router-v
 After that we paste the menu into a new **Wrapper.vue** file and import the Nav and Menu component into the Wrapper. 
 Finally we create an empty path in the **router/index.ts** file for the Wrapper component (don't forget to import the wrapper) and add children to it: the Dashboard and Users component.
 
+Note: in order to avoid an error message we add this rule to the .eslintrc.js file:<br />
+`"@typescript-eslint/camelcase": "off"`
+
     const routes: Array<RouteRecordRaw> = [
       {path: '/register', component: Register},
       {
@@ -68,3 +71,31 @@ In the form tag we add the submit function. In every field the v-model to attach
       }
     }
     </script>
+
+## Register the user on the server
+Now we want to send this data to the server to register the user. Therefore we install another package:<br />
+`npm i axios @types/axios`
+
+We import it into the **Register.vue**: `import axios from 'axios';`
+
+And we change the setup to post (with axios) the input to the server. Finally we console.log the data after the post is done.
+
+    setup() {
+        const firstName = ref('');
+        const lastName = ref('');
+        const email = ref('');
+        const password = ref('');
+        const passwordConfirm = ref('');
+
+        const submit = async () => {
+          const {data} = await axios.post('http://localhost:8000/api/register', {
+            first_name: firstName.value,
+            last_name: lastName.value,
+            email: email.value,
+            password: password.value,
+            password_confirm: passwordConfirm.value
+          });
+
+          console.log(data);
+        }
+
