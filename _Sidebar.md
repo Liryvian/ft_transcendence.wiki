@@ -28,6 +28,7 @@
 * [[Components]]
 * [[Router]]
 * [[Ref]]
+* [[Child components]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
