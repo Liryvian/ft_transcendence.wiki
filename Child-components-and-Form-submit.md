@@ -99,3 +99,34 @@ And we change the setup to post (with axios) the input to the server. Finally we
           console.log(data);
         }
 
+## Redirecting to login component
+We create a new Login component (under pages) and add it to **router/index.ts**
+
+We change the code in Register.vue to redirect to the login page:
+
+    export default {
+      // eslint-disable-next-line vue/multi-word-component-names
+      name: "Register",
+      setup() {
+        const firstName = ref('');
+        const lastName = ref('');
+        const email = ref('');
+        const password = ref('');
+        const passwordConfirm = ref('');
+        const router = useRouter();
+
+        const submit = async () => {
+          await axios.post('http://localhost:8000/api/register', {
+            first_name: firstName.value,
+            last_name: lastName.value,
+            email: email.value,
+            password: password.value,
+            password_confirm: passwordConfirm.value
+          });
+
+          await router.push('./login');
+       }
+
+And we import the useRouter for this: <br />
+
+`import {useRouter} from "vue-router";`
