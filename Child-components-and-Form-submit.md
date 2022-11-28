@@ -130,3 +130,35 @@ We change the code in Register.vue to redirect to the login page:
 And we import the useRouter for this: <br />
 
 `import {useRouter} from "vue-router";`
+
+## Reactive, a way to group input of a form
+In the file Login.vue we copy the fields 'email and password from Register.vue and also the style. 
+
+In the setup of the export, instead of attaching each input value separate we can use reactive to group the data. in order to do so we have to import reactive: <br />
+
+`import {reactive} from 'vue';`
+
+    export default {
+      // eslint-disable-next-line vue/multi-word-component-names
+      name: "Login",
+      setup() {
+        const form = reactive({
+          email: '',
+          password: ''
+        });
+
+        const submit = () => {
+          console.log({
+            email: form.email,
+            password: form.password
+          })
+        }
+
+        return {
+          form,
+          submit
+        }
+      }
+
+And we change the v-model in the field: <input v-model="form.email" type="email" class="form-control" placeholder="name@example.com">
+ 
