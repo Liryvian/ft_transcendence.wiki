@@ -4,6 +4,18 @@ We remove the fixed menu from the App.vue file and replace it with the <router-v
 After that we paste the menu into a new **Wrapper.vue** file and import the Nav and Menu component into the Wrapper. 
 Finally we create an empty path in the **router/index.ts** file for the Wrapper component (don't forget to import the wrapper) and add children to it: the Dashboard and Users component.
 
+    const routes: Array<RouteRecordRaw> = [
+      {path: '/register', component: Register},
+      {
+        path: '',
+        component: Wrapper,
+        children: [
+          {path: '', component: Dashboard},
+          {path: '/users', component: Users},
+        ]
+      }
+    ]
+
 ## Submit the register form
 Now we are ready to submit the register form. Therefore we change the code of the file **Register.vue**.
 In the form tag we add the submit function. In every field the v-model to attach the value to. In the setup we create a submit function that writes the values of the field in the console. And finally we return all the values.
