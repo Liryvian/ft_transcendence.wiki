@@ -4,5 +4,55 @@ We remove the fixed menu from the App.vue file and replace it with the <router-v
 After that we paste the menu into a new **Wrapper.vue** file and import the Nav and Menu component into the Wrapper. 
 Finally we create an empty path in the **router/index.ts** file for the Wrapper component (don't forget to import the wrapper) and add children to it: the Dashboard and Users component.
 
+## Submit the register form
+Now we are ready to submit the register form. Therefore we change the code of the file **Register.vue**.
+In the form tag we add the submit function. In every field the v-model to attach the value to. In the setup we create a submit function that writes the values of the field in the console. And finally we return all the values.
 
-Now we are ready to submit the register form.
+    <template>
+      <main class="form-signin w-100 m-auto">
+        <form @submit.prevent="submit">
+          <h1 class="h3 mb-3 fw-normal">Please register</h1>
+            <input v-model="firstName" class="form-control" placeholder="First name">
+            <input v-model="lastName" class="form-control" placeholder="Last name">
+            <input v-model="email" type="email" class="form-control" placeholder="name@example.com">
+            <input v-model="password" type="password" class="form-control" placeholder="Password">
+            <input v-model="passwordConfirm" type="password" class="form-control" placeholder="Password confirm">
+          <button class="w-100 btn btn-lg btn-primary" type="submit">Submit</button>
+        </form>
+      </main>
+    </template>
+
+    <script lang = "ts">
+    import {ref} from 'vue';
+
+     export default {
+       // eslint-disable-next-line vue/multi-word-component-names
+      name: "Register",
+      setup() {
+        const firstName = ref('');
+        const lastName = ref('');
+        const email = ref('');
+        const password = ref('');
+        const passwordConfirm = ref('');
+
+        const submit = () => {
+          console.log({
+            first_name: firstName.value,
+            last_name: lastName.value,
+            email: email.value,
+            password: password.value,
+            password_confirm: passwordConfirm.value
+          })
+        }
+
+        return {
+          firstName,
+          lastName,
+          email,
+          password,
+          passwordConfirm,
+          submit
+        }
+      }
+    }
+    </script>
