@@ -37,3 +37,32 @@ In the Nav.vue file we change the code to show the users name if he is logged in
     }
     </script>
 
+## Logout
+In order to log out we create a router-link from the Sign out label on the Nav.vue: <br />
+<router-link to="/login" class="p-2 text-white text-decoration-none" @click="logout">Sign out</router-link>
+
+And we add a logout function to the setup:
+
+    const logout = async () => {
+      await axios.post('logout');
+    }
+
+    return {
+      name,
+      logout,
+    }
+
+We have to make some changes to the Wrapper.vue too (import useRouter) to be sure that the user is redirected to the login page if he tries to reach another page without being logged in.:
+
+    setup() {
+        const router = useRouter();
+
+        onMounted(async() => {
+          try {
+            const {data} = await axios.get('user');
+
+            console.log(data);
+           } catch (e) {
+             await router.push('/login')
+          }
+        });
