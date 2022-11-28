@@ -29,7 +29,7 @@
 * [[Router]]
 * [[Ref]]
 * [[Child components and Form submit]]
-* [[Authenticated User]]
+* [[Authenticated User and Logout]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
