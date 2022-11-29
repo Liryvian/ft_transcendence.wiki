@@ -1,6 +1,6 @@
 We create a new folder 'pages' with the files Dashboard.vue and Users.vue.
 
-To access the Dashboard dynamically via the url we use the router. Therefore we don't put the component itself in the App.vue but the tag <router-view /> The router-view tag will render each component based on the url.
+To access the Dashboard dynamically via the url we use the router. Therefore we don't put the component itself in the App.vue but the tag router-view. The router-view tag will render each component based on the url.
 
 In the file router/index.ts we add some paths.
 
