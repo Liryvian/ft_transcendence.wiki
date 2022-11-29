@@ -101,3 +101,23 @@ In the script we add:
     }
     </script>
 
+## Watch functionality
+To avoid having to call the load function every time the page is changing you can use the watch functionality. You can watch for a certain change (in this case page) and automatically call a function when that happens.
+
+Therefore import watch from vue and add the following code:
+
+    watch(page, load);
+
+Now we can remove the load function from next and prev:
+
+    const next = () => {
+      if (page.value < props.lastPage) {
+        page.value++;
+      }
+    }
+
+    const prev = () => {
+      if (page.value > 1) {
+        page.value--;
+      }
+    }
