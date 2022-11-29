@@ -123,4 +123,11 @@ Now we can remove the load function from next and prev:
     }
 
 ## Deleting users
+In order to be able to delete users we add a delete button to the html
+
+    <div class="btn-group mr-2">
+       <router-link :to="`/users/${user.id}/edit`" class="btn btn-sm btn-outline-secondary">Edit</router-link>
+       <a href="javascript:void(0)" class="btn btn-sm btn-outline-secondary" @click="del(user.id)">Delete</a>
+    </div>
+
 
