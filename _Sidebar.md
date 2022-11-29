@@ -29,7 +29,8 @@
 * [[Router]]
 * [[Ref]]
 * [[Child components and connecting to the backend]]
-* [[Authenticated User and Logout]]
+* [[Retrieve the authenticated User and Logout]]
+* [[Table with users]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
