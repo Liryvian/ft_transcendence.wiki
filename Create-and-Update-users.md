@@ -4,7 +4,7 @@ In order to be able to create users we add a button on the top of the users over
       <router-link to="/users/create" class="btn btn-sm btn-outline-secondary">Add</router-link>
     </div>
 
-We create a new page in de folder users: UserCreate.vue and we add it to the children of the Wrapper in the router/index.ts (don't forget to also import it):
+We create a new page in de folder users: UserCreate.vue and we add the path to the children of the Wrapper in the router/index.ts (don't forget to also import it):
 
     {path: '/users/create', component: UserCreate},
 
@@ -84,5 +84,61 @@ After submitting the form we want to return to the users overview. We can do tha
     await router.push('/users');
 
 ## Update users
+Updating users is almost the same as creating users. Copy the UserCreate.vue and rename it to UserEdit.vue and we add the path to the children of the Wrapper in the router/index.ts (don't forget to also import it):
 
+    {path: '/users/:id/edit', component: UserEdit},
 
+In Users.vue add an edit button next to the delete button:
+
+    <div class="btn-group mr-2">
+       <router-link :to="`/users/${user.id}/edit`" class="btn btn-sm btn-outline-secondary">Edit</router-link>
+       <a href="javascript:void(0)" class="btn btn-sm btn-outline-secondary" @click="del(user.id)">Delete</a>
+    </div>
+
+In the UserEdit.vue we need to get the query params to edit it. Therefore we add the route. The code will be:
+
+    <script lang="ts">
+    import {reactive, ref, onMounted} from "vue";
+    import axios from 'axios';
+    import {useRoute, useRouter} from "vue-router";
+
+    export default {
+      name: "UserEdit",
+      setup() {
+        const data = reactive({
+          first_name: '',
+          last_name: '',
+          email: '',
+          role_id: ''
+        });
+        const roles = ref([]);
+        const router = useRouter();
+        const route = useRoute();
+
+        onMounted(async () => {
+          const rolesResponse = await axios.get('roles');
+  
+          roles.value = rolesResponse.data;
+
+          const response = await axios.get(`users/${route.params.id}`);
+
+          data.first_name = response.data.first_name;
+          data.last_name = response.data.last_name;
+          data.email = response.data.email;
+          data.role_id = response.data.role.id;
+        });
+
+        const submit = async () => {
+          await axios.put(`users/${route.params.id}`, data);
+
+          await router.push('/users');
+        }
+
+        return {
+          data,
+          roles,
+          submit
+        }
+      }
+    }
+    </script>
