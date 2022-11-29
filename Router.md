@@ -9,7 +9,7 @@ In the file router/index.ts we add some paths.
       {path: '/users', component: Users},
     ]
 
-In the Menu.vue we add a new menu-item 'Users'. We change the <a link> to <router-link>, because a normal link will refresh the page, which we don't want.
+In the Menu.vue we add a new menu-item 'Users'. We change the link to router-link, because a normal link will refresh the page, which we don't want.
 
     <li class="nav-item">
       <router-link to="/users" active-class="active" class="nav-link" href="#">
