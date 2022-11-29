@@ -80,15 +80,17 @@ In the script we add:
 
         onMounted(load);
 
-        const next = () => {
+        const next = async () => {
           if (page.value < lastPage.value) {
             page.value++;
+            await load();
           }
         }
 
-        const prev = () => {
+        const prev = async () => {
           if (page.value > 1) {
             page.value--;
+            await load();
           }
          }
         return {
