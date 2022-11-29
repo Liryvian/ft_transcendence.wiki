@@ -121,3 +121,6 @@ Now we can remove the load function from next and prev:
         page.value--;
       }
     }
+
+## Deleting users
+
