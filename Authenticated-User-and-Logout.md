@@ -1,5 +1,5 @@
-We have to get the authenticated user in the Wrapper.vue because it connects all admin end points.
-In this file we need to call axios, but we have to wait until the html is rendered. For this the function onMounted exists.
+We have to get the authenticated user in the Wrapper.vue. This file connects all admin end points.
+There we need to call axios, but we have to wait until the html is rendered. For this the function onMounted exists.
 
 In the Nav.vue file we change the code to show the users name if he is logged in:
 
