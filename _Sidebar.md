@@ -28,7 +28,7 @@
 * [[Components]]
 * [[Router]]
 * [[Ref]]
-* [[Child components and Form submit]]
+* [[Child components and connecting to the backend]]
 * [[Authenticated User and Logout]]
 
 ## Usefull information
