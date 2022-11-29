@@ -31,7 +31,7 @@
 * [[Child components and connecting to the backend]]
 * [[Retrieve the authenticated User and Logout]]
 * [[Fill a table with users]]
-* [[Creating users]]
+* [[Create and update users]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
