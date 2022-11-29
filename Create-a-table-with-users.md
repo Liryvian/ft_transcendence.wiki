@@ -130,4 +130,29 @@ In order to be able to delete users we add a delete button to the html
        <a href="javascript:void(0)" class="btn btn-sm btn-outline-secondary" @click="del(user.id)">Delete</a>
     </div>
 
+Then we create a function that we call del (not delete because that is a keyword):
 
+    const del = async (id: number) => {
+      if (confirm('Are you sure?')) {
+        await axios.delete(`users/${id}`);
+
+        users.value = users.value.filter((u: User) => u.id !== id);
+      }
+    }
+
+Note: in the last line we filter from the original array the users that have not the deleted id.
+And we return the del function as well.
+
+To let this all work we have create a folder **models** with a file user.ts. In it we export the class User:
+
+    export class User {
+        constructor(
+            public id: number,
+            public first_name: string,
+            public last_name: string,
+            public email: string
+        ) {
+        }
+    }
+
+Don't forget to import it in the Users.vue
