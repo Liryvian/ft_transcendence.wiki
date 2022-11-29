@@ -30,7 +30,7 @@
 * [[Ref]]
 * [[Child components and connecting to the backend]]
 * [[Retrieve the authenticated User and Logout]]
-* [[Table with users]]
+* [[Create a table with users]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
