@@ -79,3 +79,19 @@ In order to make this code work we have to add another file in the folder models
         ) {
         }
     }
+
+And change the file models/user.ts:
+
+import {Role} from "@/models/role";
+
+    export class User {
+        constructor(
+            public id: number = 0,
+            public first_name: string = '',
+            public last_name: string = '',
+            public email: string = '',
+            public role: Role = new Role()
+        ) {
+        }
+    }
+
