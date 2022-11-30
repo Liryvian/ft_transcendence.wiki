@@ -182,3 +182,76 @@ And we add the following script:
     </script>
 
 ## Update roles
+We duplicate the RoleCreate file and call it RoleEdit.vue and add it to the router (import it):
+
+    {path: '/roles/:id/edit', component: RoleEdit},
+
+<template>
+  <form @submit.prevent="submit">
+    <div class="mb-3 mt-3 row">
+      <label class="col-sm-2 col-form-label">Name</label>
+      <div class="col-sm-10">
+        <input v-model="formData.name" class="form-control" name="name">
+      </div>
+    </div>
+
+    <div class="mb-3 row">
+      <label class="col-sm-2 col-form-label">Permissions</label>
+      <div class="col-sm-10">
+        <div class="form-check form-check-inline col-3" v-for="permission in permissionList" :key="permission.id">
+          <input class="form-check-input" type="checkbox" :value="permission.id"
+                 :checked="checked(permission.id)"
+                 @change="select(permission.id, $event.target.checked)">
+          <label class="form-check-label">{{ permission.name }}</label>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-outline-secondary">Save</button>
+  </form>
+</template>
+
+
+In the script we get the current values by useRoute():
+
+      const {params} = useRoute();
+
+And in the onMounted we add:
+
+      const response = await axios.get(`roles/${params.id}`);
+
+      formData.name = response.data.name;
+      formData.permissions = response.data.permissions.map((p: Permission) => p.id);
+
+We create a checked functions to prefill the permissions (don't forget to return it):
+
+      const checked = (id: number) => formData.permissions.some(p => p === id)
+
+In the HTML template we add the following code to check the permissions:
+
+    <input class="form-check-input" type="checkbox" :value="permission.id"
+                 :checked="checked(permission.id)"
+                 @change="select(permission.id, $event.target.checked)">
+    <label class="form-check-label">{{ permission.name }}</label>
+
+To make this work we create a model **permission.ts** (don't forget to import it).
+
+    export class Permission {
+        constructor(
+            public id: number,
+            public name: string
+        ) {
+        }
+    }
+
+And finally we change the submit to a put request:
+
+    const submit = async () => {
+      await axios.put(`roles/${params.id}`, formData);
+
+      await push('/roles');
+    }
+
+
+
+
