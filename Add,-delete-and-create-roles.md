@@ -69,3 +69,13 @@ In the file Roles.vue we add this code:
       }
     }
     </script>
+
+In order to make this code work we have to add another file in the folder models: **role.ts**
+
+    export class Role {
+        constructor(
+            public id: number = 0,
+            public name: string = ''
+        ) {
+        }
+    }
