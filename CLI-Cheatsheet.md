@@ -27,6 +27,9 @@
 ###  Exit docker
 `exit`
 
+### Run a specific image
+`docker run -dp 3000:3000 <image-id>`
+
 
 ## POSTGRES:
 ###  start psql and enter specific db and a specific username
