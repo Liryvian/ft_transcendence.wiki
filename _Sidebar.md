@@ -32,7 +32,7 @@
 * [[Retrieve the authenticated User and Logout]]
 * [[Fill a table with users]]
 * [[Create and update users]]
-* [[Add, delete and create roles]]
+* [[Add, delete, create and update roles]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
