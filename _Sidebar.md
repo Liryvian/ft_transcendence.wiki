@@ -33,6 +33,7 @@
 * [[Fill a table with users]]
 * [[Create and update users]]
 * [[Add, delete, create and update roles]]
+* [[Add, delete, create and update products]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
