@@ -271,3 +271,104 @@ And we add the following script:
     </script>
 
 ## Uploading images
+In the previous version we had to paste a url to add an image. But we actually want to be able to upload it.
+
+In the HTML of the ProductCreate.vue we change the image part into this and we add the component to the script part and import it there. In the ImageUpload part we add the url by the event that is returned from the ImageUpload component:
+
+    <label>Image</label>
+      <div class="input-group">
+        <input v-model="data.image" class="form-control" name="image">
+        <ImageUpload @uploaded="data.image = $event"/>
+    </div>
+
+We also create a new component **ImageUpload.vue**
+In the HTML of this fill we put this:
+
+    <template>
+      <label class="btn btn-primary">
+        Upload <input type="file" hidden @change="upload($event.target.files)">
+      </label>
+    </template>
+
+In the script we add the following code:
+
+    <script lang="ts">
+    import axios from 'axios';
+    import {SetupContext} from 'vue';
+
+    export default {
+      name: "ImageUpload",
+      emits: ['uploaded'],
+      setup(props: any, context: SetupContext) {
+        const upload = async (files: FileList | null) => {
+          if (files === null) return;
+
+          const formData = new FormData();
+          formData.append('image', files[0]);
+
+          const {data} = await axios.post('upload', formData);
+
+          context.emit('uploaded', data.url);
+        }
+
+        return {
+          upload
+        }
+      }
+    }
+    </script>
+
+We can't send an image like we send a string so we use formData for this, and with append we connect the image data to it.
+Also we have be able to emit an event when a file is uploaded so we add that.
+
+## Update products
+Duplicate the file **ProductCreate.vue** and rename it to **ProductEdit.vue** and add it to the router (import it):
+
+    {path: '/products/:id/edit', component: ProductEdit},
+
+We need to prefill the data and therefore we change the script to this:
+
+    <script lang="ts">
+    import {reactive, onMounted} from 'vue';
+    import axios from 'axios';
+    import {useRoute, useRouter} from "vue-router";
+    import ImageUpload from "@/components/ImageUpload.vue";
+
+    export default {
+      name: "ProductEdit",
+      components: {ImageUpload},
+      setup() {
+        const router = useRouter();
+        const route = useRoute();
+
+        const data = reactive({
+          title: '',
+          description: '',
+          image: '',
+          price: ''
+        });
+
+        onMounted(async () => {
+          const response = await axios.get(`products/${route.params.id}`);
+
+          data.title = response.data.title;
+          data.description = response.data.description;
+          data.image = response.data.image;
+          data.price = response.data.price;
+        });
+
+        const submit = async () => {
+          await axios.put(`products/${route.params.id}`, data);
+
+          await router.push('/products');
+        }
+
+        return {
+          data,
+          submit
+        }
+      }
+    }
+    </script>
+
+
