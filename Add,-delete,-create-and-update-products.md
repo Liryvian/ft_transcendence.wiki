@@ -10,10 +10,6 @@ Add it to the menu:
 
 Copy the same table as in the Roles and adjust it:
 
-    <div class="pt-3 pb-2 mb-3 border-bottom">
-      <router-link to="/products/create" class="btn btn-sm btn-outline-secondary">Add</router-link>
-    </div>
-
     <div class="table-responsive">
       <table class="table table-striped table-sm">
         <thead>
@@ -203,3 +199,75 @@ We remove the next and prev from the return and add the lastPage and load. And i
     <Paginator :last-page="lastPage" @page-changed="load($event)"/>
 
 We can now do the same for the users.
+
+## Create products
+We create the file **products/ProductCreate.vue** And we add it to the router (and import it):
+
+    {path: '/products/create', component: ProductCreate},
+
+We add the Add button on top of the HTML of Products.vue:
+
+    <div class="pt-3 pb-2 mb-3 border-bottom">
+      <router-link to="/products/create" class="btn btn-sm btn-outline-secondary">Add</router-link>
+    </div>
+
+We add this form to ProductCreate.vue:
+
+    <template>
+      <form @submit.prevent="submit">
+        <div class="mb-3">
+          <label>Title</label>
+          <input v-model="data.title" class="form-control" name="title">
+        </div>
+        <div class="mb-3">
+          <label>Description</label>
+          <textarea v-model="data.description" class="form-control" name="description"></textarea>
+        </div>
+        <div class="mb-3">
+          <label>Image</label>
+          <div class="input-group">
+            <input v-model="data.image" class="form-control" name="image">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label>Price</label>
+          <input v-model="data.price" type="number" class="form-control" name="price">
+        </div>
+        <button class="btn btn-outline-secondary">Save</button>
+      </form>
+    </template>
+
+And we add the following script:
+
+    <script lang="ts">
+    import {reactive} from 'vue';
+    import axios from 'axios';
+    import {useRouter} from "vue-router";
+
+    export default {
+      name: "ProductCreate",
+      setup() {
+        const router = useRouter();
+
+        const data = reactive({
+          title: '',
+          description: '',
+          image: '',
+          price: ''
+        });
+
+        const submit = async () => {
+          await axios.post('products', data);
+
+          await router.push('/products');
+        }
+
+        return {
+          data,
+          submit
+        }
+      }
+    }
+    </script>
+
+## Uploading images
