@@ -1,5 +1,5 @@
-Create a folder products with a file Products.vue
-Add it to the router (import it as well) with:{path: '/products', component: Products},
+Create a folder **products** with a file **Products.vue**
+Add it to the router (import it as well) with: {path: '/products', component: Products},
 Add it to the menu:
 
         <li class="nav-item">
@@ -44,8 +44,18 @@ Copy the same table as in the Roles and adjust it:
         </tbody>
       </table>
     </div>
+    <nav>
+      <ul class="pagination">
+        <li class="page-item">
+          <a class="page-link" href="javascript:void(0)" @click="prev">Previous</a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" href="javascript:void(0)" @click="next">Next</a>
+        </li>
+      </ul>
+    </nav>
 
-Add the following script to Products.vue:
+Add the following script to **Products.vue**:
 
     <script lang="ts">
     import {onMounted, ref} from 'vue';
@@ -116,3 +126,80 @@ And finally we create a model **product.ts**
     }
 
 ## Paginator component
+Now we have the issue that we copy the same code for pagination in every overview. It would be more efficient to create a Paginator component. For this we create **components/Paginator.vue** Inside this component we add the HTML for the navigation:
+
+    <template>
+      <nav>
+        <ul class="pagination">
+          <li class="page-item">
+            <a class="page-link" href="javascript:void(0)" @click="prev">Previous</a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="javascript:void(0)" @click="next">Next</a>
+          </li>
+        </ul>
+      </nav>
+    </template>
+
+And cut it from all overview pages.
+
+And we add the previous and next functions, which we also cut from the overview pages. We add emits to check if the page is changed. Then we add context to the setup to emit events, which we eventually do in the watch function.
+
+    <script lang="ts">
+    import {ref, watch, SetupContext} from "vue";
+
+    export default {
+      name: "Paginator",
+      emits: ['page-changed'],
+      props: {
+        lastPage: Number
+      },
+      setup(props: { lastPage: number }, context: SetupContext) {
+        const page = ref(1);
+
+        watch(page, () => {
+          context.emit('page-changed', page.value);
+        });
+
+        const next = () => {
+          if (page.value < props.lastPage) {
+            page.value++;
+          }
+        }
+
+        const prev = () => {
+          if (page.value > 1) {
+            page.value--;
+          }
+        }
+        return {
+          next,
+          prev
+        }
+      }
+    }
+    </script>
+
+We also change some code in the Products.vue:
+
+    import Paginator from "@/components/Paginator.vue";
+
+    export default {
+      name: "Products",
+      components: {Paginator},
+      setup() {
+        const products = ref<Product[]>([]);
+        const lastPage = ref(0);
+
+        const load = async (page = 1) => {
+          const {data} = await axios.get(`products?page=${page}`);
+
+          products.value = data.data;
+          lastPage.value = data.meta.last_page;
+        };
+
+We remove the next and prev from the return and add the lastPage and load. And in the HTML we add the paginator:
+
+    <Paginator :last-page="lastPage" @page-changed="load($event)"/>
+
+We can now do the same for the users.
