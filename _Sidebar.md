@@ -35,6 +35,7 @@
 * [[Add, delete, create and update roles]]
 * [[Add, delete, create and update products]]
 * [[Orders]]
+* [[Profile]]
 
 ## Usefull information
 * [[CLI Cheatsheet]]
