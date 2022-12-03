@@ -96,15 +96,6 @@ We add the setup function in the script part:
 
         const select = (id: number) => selected.value = selected.value !== id ? id : 0;
 
-        const exportCSV = async () => {
-          const {data} = await axios.post('export', {}, {responseType: 'blob'});
-          const blob = new Blob([data], {type: 'text/csv'});
-          const link = document.createElement('a');
-          link.href = window.URL.createObjectURL(data);
-          link.download = 'orders.csv';
-          link.click();
-        }
-
         return {
           orders,
           lastPage,
@@ -130,4 +121,3 @@ In order to add animation when the user clicks the view button to see the order 
       transition: max-height 1000ms ease-out;
     }
     </style>
-
