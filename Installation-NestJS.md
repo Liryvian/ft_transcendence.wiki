@@ -9,6 +9,9 @@ Node.js® is an open-source, cross-platform JavaScript runtime environment. Node
 ### npm
 Together with the installation of node.js, npm is installed. Npm is a package manager for Node.js with hundreds of thousands of packages. The main goal is automated dependency and package management. This means that you can [specify all of your project's dependencies](https://docs.npmjs.com/files/package.json#dependencies) inside your package.json file, then any time you (or anyone else) needs to get started with your project they can just run npm install and immediately have all of the dependencies installed. On top of this, it is also possible to specify what versions your project depends upon to prevent updates from breaking your project.
 
+To build the whole docker image now call<br />
+`docker-compose up --build`
+
 ## nestjs
 Nest (NestJS) is a framework for building efficient, scalable server-side applications. It uses progressive JavaScript, is built with and fully supports TypeScript yet still enables developers to code in pure JavaScript and combines elements of OOP (Object Oriented Programming), FP (Functional Programming), and FRP (Functional Reactive Programming).
 
