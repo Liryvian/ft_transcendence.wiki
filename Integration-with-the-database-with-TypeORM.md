@@ -1,7 +1,7 @@
 ## TypeORM Integration
 For integrating with SQL and NoSQL databases, Nest provides the @nestjs/typeorm package. Nest uses TypeORM because it's the most mature Object Relational Mapper (ORM) available for TypeScript. Since it's written in TypeScript, it integrates well with the Nest framework.
 
-Install TypeORM by typing in: `npm install --save @nestjs/typeorm typeorm postgresql`
+Install TypeORM by typing in: `npm install --save @nestjs/typeorm typeorm postgresql` in de backend folder
 
 After installation TypeORM has to be added to imports in the file app.module.ts
 
