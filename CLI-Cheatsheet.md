@@ -12,6 +12,9 @@
 ### Removes all images and containers
 `docker system prune -af`
 
+###  Build initial image(s)
+`docker-compose up --build`
+
 ###  Update images to reflect newest changes
 `docker-compose up -d --build`
 
