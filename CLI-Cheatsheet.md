@@ -70,9 +70,9 @@
 ### Create a new module, service and controller (directory)
 A module can be seen as a new section
 ex. Petstore API would have a module for cats, dogs, birds, etc
-`nest generate (g) module users`
-`nest generate (g) service users`
-`nest generate (g) controller users`
+`nest generate (g) module users`<br>
+`nest generate (g) service users`<br>
+`nest generate (g) controller users`<br>
 automatically adds imports to app.module.ts
 
 ###  Short version for performing the above together:
