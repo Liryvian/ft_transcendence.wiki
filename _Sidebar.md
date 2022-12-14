@@ -41,3 +41,4 @@
 * [[CLI Cheatsheet]]
 * [[Asynchronous actions (async await)]]
 * [[General NestJS principles]]
+* [[Typical Docker setup]]
