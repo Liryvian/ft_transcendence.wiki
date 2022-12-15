@@ -18,12 +18,6 @@ In **auth.controller.ts** you type this:
         }
     }
 
-Now you can check in Postmen if you can do a post request (don't forget to have your server running with docker-compose up):
-
-Note: on all the pics port 8000 is called. Later I changed it to 8080 because of conflicts on my laptop.
-
-<img width="750" alt="Schermafbeelding 2022-11-12 om 14 16 37" src="https://user-images.githubusercontent.com/74706108/201475810-b7326484-3c79-4e55-88a2-abb2a94c144e.png">
-
 ### Global prefix
 The prefix of all the end points should become 'api'. So your post request will go to http://localhost:8080/api/register You can do that by creating a global prefix in the **main.ts**
 
