@@ -13,6 +13,7 @@ To create login functionality, add the following code after the last @Post block
             if (!await bcrypt.compare(password, user.password)) {
                 throw new BadRequestException('Invalid credentials');
             }
+            return user;
         }
 
 
