@@ -13,7 +13,7 @@ In **auth.controller.ts** you type this:
     export class AuthController {
 
         @Post('register')
-        async register(@Body() body {
+        async register(@Body() body) {
             return body;
         }
     }
