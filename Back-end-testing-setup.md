@@ -14,7 +14,13 @@ describe('AnimalController', () => {
 ```
 
 First we will connect to the testing database, this is the same for all the unit test files so you can easily copy and paste the setup part.
-!!!Important!!! Remember to add the entity in imports, like shown in the example below:
+You will need to add the controllers and providers as you do in the module of the part you are testing. So the animal.module in this case.
+So    `controllers: [AnimalController]`
+      `providers: [AnimalService]`
+
+_!!! Important !!!_
+Remember to add the entity in imports, like shown in the example below:
+
 ``` typescript
 describe('AnimalController', () => {
 
@@ -35,6 +41,7 @@ You will see that I define and instantiate a controller and a service, this is t
 Then we will seed the database:
 
 ``` typescript
+// A describe block defines the setup for a group of tests
 describe('AnimalController', () => {
   let controller: AnimalController;
   let service: AnimalService;
@@ -42,6 +49,7 @@ describe('AnimalController', () => {
 
   const testAnimals = ["Pikkewyn", "Renoster" ,"Kameelperd"];
 
+// A beforeEach block will run before every test as the name suggests
   beforeEach(async () => {
       testingModule = await Test.createTestingModule({
       imports: [
@@ -58,9 +66,39 @@ describe('AnimalController', () => {
     service = testingModule.get<AnimalService>(AnimalService);
 
     // seed db with animals for each testcase
+    // use controller instance to put data in the db
     for (const animal in testAnimals) {
       await controller.create({name: testAnimals[animal]})
     }
+  })
+
+  // delete all data in db after each test as the name suggests :) 
+  // this way you have predictable and constant data for the database
+  afterEach(async () => {
+    let repoOfAnimals = await controller.findAll();
+    
+    for (let i = 0; i < repoOfAnimals.length; i++) {await controller.remove(i + 1);}
+  })
+
+});
+
+```
+
+OK cool, bamn, setup done! Now let's right a test!
+First you need to make an it() block, encapsulated in the describe block, but I'm leaving that out here as to keep it clear:
+``` typescript
+ it('name of what "it" should test', async () => {
+//      right test here
+  })
+```
+
+Ok let's fill-in this bad-boy!
+I choose to save the result of findAll() in a clear variable name for readability purposes.
+Note that I use the controller, instantiated in the setup part, to test the specific controller method, findAll().
+``` typescript
+  it('Get all seed animals', async () => {
+    const allAnimals = await controller.findAll();
+    expect(allAnimals).toHaveLength(3);
   });
 ```
 
