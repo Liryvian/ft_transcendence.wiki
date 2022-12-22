@@ -102,3 +102,10 @@ Note that I use the controller, instantiated in the setup part, to test the spec
   });
 ```
 
+Booom! Test written! :)
+
+The e2e tests follow a similar pattern, if necessary I'll write it out completely as well, but hopefully it's a bit more obvious when looking at the animal example.
+
+Please keep in mind that figuring this out took at least a full week, excluding the time spent on it with the previous group. It is always a bit frustrating to get into testing or a new project. So what I'm trying to say is, a bit a patience goes a long way with this, but also to not get stuck on this for too long, ask sooner rather than later :D 
+
+
