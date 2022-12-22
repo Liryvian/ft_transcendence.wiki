@@ -95,11 +95,25 @@ First you need to make an it() block, encapsulated in the describe block, but I'
 Ok let's fill-in this bad-boy!
 I choose to save the result of findAll() in a clear variable name for readability purposes.
 Note that I use the controller, instantiated in the setup part, to test the specific controller method, findAll().
+We are testing if the length of the array is what we expect after seeding three animals
 ``` typescript
   it('Get all seed animals', async () => {
     const allAnimals = await controller.findAll();
     expect(allAnimals).toHaveLength(3);
   });
+```
+That seems to go well! What else can we test with this controller? Maybe that the data objects in the returned array contains the data we expect, so in this case, an ID and a NAME. Because we seed and clear the DB before and after every test, we have a clear idea what to expect:
+
+``` typescript
+  it('Get all seed animals', async () => {
+    const allAnimals = await controller.findAll();
+    expect(allAnimals).toHaveLength(3);
+    for (let index = 0; index < allAnimals.length; index++) {
+      expect(allAnimals[index].id).toBe(index + 1) // starts indexing in table from 1 not 0
+      expect(allAnimals[index].name).toBe(testAnimals[index])
+    }
+  });
+  
 ```
 
 Booom! Test written! :)
