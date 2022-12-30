@@ -21,10 +21,11 @@ So    `controllers: [AnimalController]`
 _!!! Important !!!_
 Remember to add the entity in imports, like shown in the example below:
 
+For the DB connection this only needs to happen once, so `beforeAll()` is the logical choice here.
 ``` typescript
 describe('AnimalController', () => {
 
- beforeEach(async () => {
+ beforeAll(async () => {
       let testingModule = await Test.createTestingModule({
       imports: [
         ConfigModule.forRoot({ isGlobal: true }),
@@ -49,8 +50,8 @@ describe('AnimalController', () => {
 
   const testAnimals = ["Pikkewyn", "Renoster" ,"Kameelperd"];
 
-// A beforeEach block will run before every test as the name suggests
-  beforeEach(async () => {
+// A beforeAll block will run before every describe block that encapsulates it
+  beforeAll(async () => {
       testingModule = await Test.createTestingModule({
       imports: [
         ConfigModule.forRoot({ isGlobal: true }),
@@ -65,16 +66,16 @@ describe('AnimalController', () => {
     controller = testingModule.get<AnimalController>(AnimalController);
     service = testingModule.get<AnimalService>(AnimalService);
 
-    // seed db with animals for each testcase
+    // seed db with animals
     // use controller instance to put data in the db
     for (const animal in testAnimals) {
       await controller.create({name: testAnimals[animal]})
     }
   })
 
-  // delete all data in db after each test as the name suggests :) 
-  // this way you have predictable and constant data for the database
-  afterEach(async () => {
+  // delete all data in db after all the tests in the `describe()` block has run 
+  // otherwise Jest moans about leaks
+  afterAll(async () => {
     let repoOfAnimals = await controller.findAll();
     
     for (let i = 0; i < repoOfAnimals.length; i++) {await controller.remove(i + 1);}
